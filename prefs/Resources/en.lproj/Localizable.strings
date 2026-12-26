@@ -1,0 +1,8 @@
+"NEW" = "New accounts";
+"SERVER" = "Server";
+"NEW_FOOTER" = "Used when you add an account in Settings > Twitter. If the password is a Twitter auth_token, the account uses Twitter instead.";
+"ACCOUNTS" = "Accounts";
+"ACCOUNTS_FOOTER" = "After changing a server, enter that account's password again in Settings > Twitter. The current server is used until then.";
+"NO_ACCOUNTS" = "No Twitter accounts.";
+"INVALID" = "This is not a valid server address.";
+"SIGN_IN" = "This server is used once you enter this account's password again in Settings > Twitter.";
