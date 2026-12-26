@@ -11,6 +11,9 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = TWIntegrationFix
 TWIntegrationFix_FILES = src/TIMain.m src/legacy5/T5Foundation.m
 TWIntegrationFix_CFLAGS = -fobjc-arc -fno-modules -O0 -g0 -include src/legacy5/T5Prefix.h -Wno-unused-function -Wno-unused-variable -Wno-unguarded-availability -Wno-unguarded-availability-new -DTE_INDEPENDENT_BUILD=1 -DTE_BUILD_VERSION=\"$(PACKAGE_VERSION)\"
+# TweetEnabler+ has classes with the same names, and iOS loads both tweaks into
+# Twitter. Two classes of one name break whichever tweak loads second.
+TWIntegrationFix_CFLAGS += -DTE5Protocol=TI_TE5Protocol -DTE5URLComponents=TI_TE5URLComponents -DTE5URLQueryItem=TI_TE5URLQueryItem -DTE5Route=TI_TE5Route -DTEStandalonePlan=TI_TEStandalonePlan -DTEStandaloneTimeline=TI_TEStandaloneTimeline
 TWIntegrationFix_FRAMEWORKS = Foundation Security CFNetwork CoreText CoreGraphics
 # The 9.3 SDK does not list __Unwind_Resume; every iOS has it in libSystem.
 TWIntegrationFix_LDFLAGS = -Wl,-flat_namespace -Wl,-U,__Unwind_Resume

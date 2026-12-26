@@ -20,6 +20,8 @@ static pthread_mutex_t LogLock=PTHREAD_MUTEX_INITIALIZER;
 #import "../TISession.h"
 
 void TE5InstallFoundationShims(void);
+void T5InstallAccounts(void);
+void TE5AccountLog(NSString *line){Log(line);}
 
 #pragma mark - preferences and session
 

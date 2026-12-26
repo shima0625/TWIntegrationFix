@@ -1,6 +1,6 @@
 Package: com.shima.twintegrationfix
 Name: TWIntegrationFix
-Version: 0.9.0
+Version: 0.9.1
 Architecture: iphoneos-arm
 Homepage: https://github.com/shima0625/TWIntegrationFix
 Description: Makes the Twitter integration of iOS 5 to 10 (Settings account and share sheets) work again, with a server for each account. Tested on iOS 6 and 10. iOS 5 and 6 need a TLS 1.2 fix. Restart the device after installing.

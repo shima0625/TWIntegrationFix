@@ -83,3 +83,9 @@ SOFTWARE.
 ## XClientTransaction
 
 src/HeaderAnimation.h and src/legacy5/T5ClientHeader.h follow the XClientTransaction algorithm. Its license is in src/HeaderRuntime/XClientTransaction-LICENSE.txt.
+
+## TweetEnabler 1.0.1
+
+src/PublicHTTP11.h comes from TweetEnabler 1.0.1 by himais0giiiin
+(https://github.com/himais0giiiin/TweetEnabler, commit dcc5165), distributed
+under the GNU General Public License version 3 (see LICENSE).
