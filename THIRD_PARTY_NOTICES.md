@@ -1,8 +1,8 @@
 # 出典とライセンス / Third-party notices
 
-TwintegrationFixは[GNU General Public License version 3](LICENSE)で公開しています。以下は、元にしたソフトウェアとそのライセンスです。謝辞は[README](README.md#謝辞)に記載しています。
+TWIntegrationFixは[GNU General Public License version 3](LICENSE)で公開しています。以下は、元にしたソフトウェアとそのライセンスです。謝辞は[README](README.md#謝辞)に記載しています。
 
-TwintegrationFix is distributed under the GNU General Public License version 3 (see LICENSE). The notices below still apply to the code they cover.
+TWIntegrationFix is distributed under the GNU General Public License version 3 (see LICENSE). The notices below still apply to the code they cover.
 
 ## TweetEnabler+
 

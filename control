@@ -1,11 +1,11 @@
 Package: com.shima.twintegrationfix
-Name: TwintegrationFix
-Version: 0.8.0
+Name: TWIntegrationFix
+Version: 0.9.0
 Architecture: iphoneos-arm
-Homepage: https://github.com/shima0625/TwintegrationFix
-Description: Makes the Twitter integration of iOS 6 (Settings account and share sheets) work again, with a server for each account. Needs a TLS 1.2 fix.
+Homepage: https://github.com/shima0625/TWIntegrationFix
+Description: Makes the Twitter integration of iOS 5 to 10 (Settings account and share sheets) work again, with a server for each account. Tested on iOS 6 and 10. iOS 5 and 6 need a TLS 1.2 fix. Restart the device after installing.
 Maintainer: shima0625
 Author: shima0625
 Section: Tweaks
-Depends: mobilesubstrate, preferenceloader, firmware (>= 6.0), firmware (<< 7.0)
+Depends: mobilesubstrate, preferenceloader, firmware (>= 5.0), firmware (<< 11.0)
 Conflicts: bag.skyglow.bluetweety

@@ -1,4 +1,4 @@
-// Twitter accounts for the iOS 6 Twitter integration (Settings account, share sheet).
+// Twitter accounts for the Twitter integration of iOS 5 to 10 (Settings account, share sheet).
 // GPL-3.0. Sending, signing, web sessions and image upload are the Twitter
 // 5.0.x code of TweetEnabler+ (legacy5/TE5Core.h). Unlike there, v1 is never
 // turned into 1.1 on the way: see TIDirect.h.
@@ -20,6 +20,10 @@
 #include <sys/stat.h>
 #include <pthread.h>
 #include <stdlib.h>
+// 64-bit has one objc_msgSend for every return type; the shared code names the 32-bit one.
+#ifdef __arm64__
+#define objc_msgSend_stret objc_msgSend
+#endif
 #import "legacy5/TE5Core.h"
 #import "TIDirect.h"
 #import "TIServers.h"
@@ -87,7 +91,7 @@ static TIKind TIClassify(NSURLRequest *request){
  for(NSString *prefix in @[@"/1/",@"/1.1/"])if([name hasPrefix:prefix])name=[name substringFromIndex:prefix.length];
  if([name isEqual:@"help/configuration"]||[name isEqual:@"apps/configuration"]){[self te5_deliverJSON:T5Configuration() status:200];return;}
  // Twitter has no place search for this; a tweet goes out without a place.
- if([name isEqual:@"geo/nearby_places"]){[self te5_deliverJSON:@{@"result":@{@"places":@[]}} status:200];return;}
+ if([name isEqual:@"geo/nearby_places"]||[name isEqual:@"geo/search"]){[self te5_deliverJSON:@{@"result":@{@"places":@[]}} status:200];return;}
  self.account=TEStandaloneAccount(self.request);self.session=TEWebSessionLoad(self.account);
  if(!self.session){[self ti_error:401 code:32 message:nil];return;}
  self.route=[TE5Route new];self.route.path=name;self.route.query=[params mutableCopy];
@@ -308,7 +312,7 @@ static id TIUserResult(id json){return TIAt(json,@"data.user.result")?:TIAt(json
   id json=data.length?[NSJSONSerialization JSONObjectWithData:data options:0 error:NULL]:nil;
   NSDictionary *identity=response.statusCode==200?TEStandaloneLoginIdentity(json):nil;
   if(!identity){[self te5_deliverData:[@"Twitter rejected the auth_token." dataUsingEncoding:NSUTF8StringEncoding] status:401 contentType:@"text/plain"];return;}
-  Log(@"login ok");
+  Log(@"login ok");TISessionSave(identity[@"user_id"],self.session);
   NSString *body=[NSString stringWithFormat:@"oauth_token=%@&oauth_token_secret=%@&user_id=%@&screen_name=%@&x_auth_expires=0",identity[@"oauth_token"],self.session[@"auth_token"],identity[@"user_id"],TE5Encode(identity[@"screen_name"])];
   [self te5_deliverData:[body dataUsingEncoding:NSUTF8StringEncoding] status:200 contentType:@"text/plain; charset=utf-8"];
  }];
@@ -318,9 +322,9 @@ static id TIUserResult(id json){return TIAt(json,@"data.user.result")?:TIAt(json
 __attribute__((constructor)) static void TIInstall(void){@autoreleasepool{
  // The filter names Social.framework, so this is loaded into every app that uses
  // it. The Twitter app has its own accounts: see TweetEnabler+.
- if([NSBundle.mainBundle.bundleIdentifier isEqual:@"com.atebits.Tweetie2"])return;
+ if([NSBundle.mainBundle.bundleIdentifier hasPrefix:@"com.atebits.Tweetie2"])return;
  // Logs are kept only while this folder exists; nothing creates it.
- NSString *dir=@"/var/mobile/Library/Logs/TwintegrationFix";
+ NSString *dir=@"/var/mobile/Library/Logs/TWIntegrationFix";
  if([NSFileManager.defaultManager fileExistsAtPath:dir])LogPath=[dir stringByAppendingFormat:@"/%@.log",NSProcessInfo.processInfo.processName];
  TE5InstallFoundationShims();
  [NSURLProtocol registerClass:TIProtocol.class];

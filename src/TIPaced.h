@@ -7,7 +7,8 @@
 #include <unistd.h>
 enum {TIPacedPiece=16384,TIPacedMinimum=65536};
 static void TIPaceBody(NSMutableURLRequest *request,NSData *body){
- if(body.length<TIPacedMinimum){[request setHTTPBody:body];return;}
+ // iOS 7 and later have TLS 1.2 themselves.
+ if(body.length<TIPacedMinimum||kCFCoreFoundationVersionNumber>=847.2){[request setHTTPBody:body];return;}
  CFReadStreamRef input=NULL;CFWriteStreamRef output=NULL;
  CFStreamCreateBoundPair(NULL,&input,&output,TIPacedPiece);
  if(!input||!output){if(input)CFRelease(input);if(output)CFRelease(output);[request setHTTPBody:body];return;}

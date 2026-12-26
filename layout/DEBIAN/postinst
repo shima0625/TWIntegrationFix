@@ -1,0 +1,10 @@
+#!/bin/bash
+# accountsd, twitterd and sociald load the tweak only when they start, so a
+# respring is not enough. Cydia shows its reboot button for this.
+if [[ ( "$1" == install || "$1" == configure || "$1" == upgrade ) && -n "$CYDIA" ]]; then
+	cydia=($CYDIA)
+	if [[ ${cydia[1]} -eq 1 ]]; then
+		eval "echo 'finish:reboot' >&${cydia[0]}"
+	fi
+fi
+exit 0
